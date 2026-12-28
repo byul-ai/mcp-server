@@ -1,32 +1,19 @@
 {
   "name": "@byul/mcp",
-  "version": "0.1.4",
-  "description": "Byul MCP server (stdio) proxying Byul REST API",
+  "version": "1.0.0",
+  "mcpName": "io.github.byul-ai/mcp-server",
+  "description": "Market news and public financial data from byul.ai for MCP clients that run local (stdio) servers",
   "type": "module",
   "bin": {
-    "byul-mcp": "./dist/cli.js"
-  },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./package.json": "./package.json"
+    "byul-mcp": "cli.js"
   },
   "files": [
-    "dist",
-    "README.md",
-    "README.ko.md",
-    "LICENSE"
+    "cli.js",
+    "README.ko.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/postbuild.js",
-    "dev": "tsx src/cli.ts",
-    "start": "node ./dist/cli.js",
-    "typecheck": "tsc --noEmit",
-    "prepare": "pnpm build"
+    "test": "node --test",
+    "prepublishOnly": "node --test"
   },
   "engines": {
     "node": ">=18.17.0"
@@ -36,25 +23,22 @@
     "registry": "https://registry.npmjs.org/"
   },
   "license": "MIT",
-  "author": "Byul (https://byul.ai)",
+  "author": "byul.ai (https://byul.ai)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/byul-ai/mcp-server"
+    "url": "git+https://github.com/byul-ai/mcp-server.git"
   },
   "bugs": {
     "url": "https://github.com/byul-ai/mcp-server/issues"
   },
-  "homepage": "https://byul.ai",
-  "keywords": ["mcp", "server", "ai", "news", "byul", "sdk"],
-  "sideEffects": false,
-  "packageManager": "pnpm@10",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.2.0",
-    "zod": "^3.23.8"
-  },
-  "devDependencies": {
-    "@types/node": "^22.7.4",
-    "tsx": "^4.16.2",
-    "typescript": "^5.5.4"
-  }
+  "homepage": "https://docs.byul.ai/mcp-server",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "news",
+    "finance",
+    "stocks",
+    "crypto",
+    "byul"
+  ]
 }

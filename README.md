@@ -1,73 +1,19 @@
 # @byul/mcp
 
-Compliant with the latest Model Context Protocol (MCP) specification.
+Market news headlines with importance, sentiment and ticker symbols, plus public financial data, for AI apps. This package connects apps that run local (stdio) MCP servers to the byul.ai MCP server.
 
-## Links
+[한국어](README.ko.md) | [Documentation](https://docs.byul.ai/mcp-server) | [Pricing](https://byul.ai/developers#pricing)
 
-- [API Documentation](https://www.byul.ai/api)
-- [API Pricing](https://www.byul.ai/api/pricing)
-- [Developer Documentation](https://docs.byul.ai/)
-- [API Status](https://www.byul.ai/api/status)
+## Do you need this package?
 
-## Overview
+Most tools can connect to `https://data.byul.ai/mcp` directly, and that is the better choice. See the setup for [Claude Code, Codex, Cursor and VS Code](https://docs.byul.ai/mcp-server).
 
-`@byul/mcp` is a stdio-based MCP server that proxies the Byul REST API. It exposes a small set of MCP tools and a resource that forward requests to Byul endpoints and return the original JSON response, plus a short article-count summary string.
+Use this package when your app only starts local servers from a config file, or has no place to enter an API key header. The `claude_desktop_config.json` file of Claude Desktop works this way. Claude can also connect without this package, through a [custom connector](https://docs.byul.ai/mcp-server).
 
-## Requirements
+## Setup
 
-- Node.js 18+
-- `BYUL_API_KEY` environment variable
-
-## Quick start
-
-```bash
-BYUL_API_KEY=byul_xxxxxxxxxxxxx npx -y @byul/mcp
-```
-
-## Configuration
-
-Register this server as an MCP provider in your LLM client. The client will launch the server via stdio and communicate using JSON-RPC over stdin/stdout.
-
-## Parameters
-
-- Tools (summary; see `@docs` for the full spec)
-  - `news_fetch` → proxies `GET /news` with filters: `limit`, `cursor`, `sinceId`, `minImportance`, `q`, `symbol`, `startDate`, `endDate`
-- Resource (summary; see `@docs` for the full spec)
-  - `byul://news{?limit,cursor,sinceId,minImportance,q,symbol,startDate,endDate}`
-
-Each response contains:
-- A summary string like “Returned N articles”
-- The original JSON payload from the Byul API
-
-## Available Tools
-
-### `news_fetch`
-- Description: Fetch latest financial news
-- Parameters:
-  - `limit` (number, optional) – number of articles (1-100)
-  - `cursor` (string, optional) – pagination cursor from previous page
-  - `sinceId` (string, optional) – return articles created after this ID
-  - `minImportance` (number, optional) – minimum importance (1-10)
-  - `q` (string, optional) – search query
-  - `symbol` (string, optional) – stock symbol (e.g., AAPL)
-  - `startDate` (string, optional) – ISO 8601 start timestamp (UTC)
-  - `endDate` (string, optional) – ISO 8601 end timestamp (UTC)
-- Example request:
-
-```txt
-Fetch top 5 news articles about AAPL from the past week
-```
-
-
-## Security
-
-- Provide the API key via the `BYUL_API_KEY` environment variable only. Do not hardcode credentials in code or configs.
-
-## Platform setup
-
-### 1) Cursor (latest)
-
-`~/.cursor/mcp.json` or project `.cursor/mcp.json`:
+1. Create a key in the [dashboard](https://byul.ai/developers/dashboard). The free plan includes 50 requests a month.
+2. Add the server to your app. For Claude Desktop, open Settings > Developer > Edit Config:
 
 ```json
 {
@@ -75,121 +21,46 @@ Fetch top 5 news articles about AAPL from the past week
     "byul": {
       "command": "npx",
       "args": ["-y", "@byul/mcp"],
-      "env": { "BYUL_API_KEY": "byul_xxxxxxxxxxxxx" }
+      "env": { "BYUL_API_KEY": "YOUR_API_KEY" }
     }
   }
 }
 ```
 
-### 2) Claude Code (VS Code extension)
+3. Restart the app and ask "What is moving the market right now?"
 
-#### CLI
+Requires Node.js 18.17 or later.
 
-```bash
-claude mcp add -e BYUL_API_KEY=byul_xxxxxxxxxxxxx --scope user byul npx -- -y @byul/mcp
-```
+## Tools
 
-#### Settings JSON
+| Tool | Use |
+| --- | --- |
+| `get_latest_news` | Latest headlines, or what arrived since the last call |
+| `search_news` | Headlines by ticker, category, importance, source or time |
+| `list_datasets` | Available public financial datasets, their limits and sources |
+| `get_market_data` | One dataset, such as insider trades or Treasury auctions |
+| `get_usage` | Requests left this month and the reset time |
 
-```json
-{
-  "mcpServers": {
-    "byul": {
-      "command": "npx",
-      "args": ["-y", "@byul/mcp"],
-      "env": { "BYUL_API_KEY": "byul_xxxxxxxxxxxxx" }
-    }
-  }
-}
-```
+The tools come from the server, so new ones appear without updating this package.
 
-### 3) Claude Desktop
+## Upgrading from 0.1.x
 
-#### `claude_desktop_config.json`:
+Versions 0.1.x call an API that no longer exists and do not work.
 
-```json
-{
-  "mcpServers": {
-    "byul": {
-      "command": "npx",
-      "args": ["-y", "@byul/mcp"],
-      "env": { "BYUL_API_KEY": "byul_xxxxxxxxxxxxx" }
-    }
-  }
-}
-```
-
-### 4) VS Code
-
-#### Workspace `.vscode/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "byul": {
-      "command": "npx",
-      "args": ["-y", "@byul/mcp"],
-      "env": { "BYUL_API_KEY": "byul_xxxxxxxxxxxxx" }
-    }
-  }
-}
-```
-
-### 5) Windsurf
-
-#### `windsurf_mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "mcp-server-byul": {
-      "command": "npx",
-      "args": ["-y", "@byul/mcp"],
-      "env": {
-        "BYUL_API_KEY": "byul_xxxxxxxxxxxxx"
-      }
-    }
-  }
-}
-```
-
-### 6) Gemini CLI
-
-`~/.gemini/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "byul": {
-      "command": "npx",
-      "args": ["-y", "@byul/mcp"],
-      "env": { "BYUL_API_KEY": "byul_xxxxxxxxxxxxx" }
-    }
-  }
-}
-```
-
-If the `mcpServers` object does not exist, create it. This package supports stdio (local) transport only.
+1. Create a new key in the [dashboard](https://byul.ai/developers/dashboard) and replace `BYUL_API_KEY`. Old keys are not accepted.
+2. Change `@byul/mcp` in your config to `@byul/mcp@latest`. Without `@latest`, npx can keep running the old version it saved.
+3. Restart the app. `news_fetch` is replaced by `get_latest_news` and `search_news`.
 
 ## Troubleshooting
 
-- Missing API key
-  - Error example: `Missing BYUL_API_KEY environment variable`
-  - Fix: set `BYUL_API_KEY` in your environment before launching the server
+| Message | Fix |
+| --- | --- |
+| `BYUL_API_KEY is not set` | Add the key to `env` in the config, then restart the app |
+| `The byul.ai API key is missing, invalid or revoked` | Copy the key again, or create a new one in the dashboard |
+| `Could not get a response from data.byul.ai` | Check the network or proxy, then try again |
 
-- Corporate proxy / firewall
-  - `npx` must reach the registry to download `@byul/mcp` on first run; configure your proxy settings accordingly
+More in [Troubleshooting](https://docs.byul.ai/mcp-server/troubleshooting). Questions: [byul.ai/contact](https://byul.ai/contact)
 
-- Windows / WSL path and env
-  - PowerShell example:
-    ```powershell
-    $env:BYUL_API_KEY = "byul_xxxxxxxxxxxxx"
-    npx -y @byul/mcp
-    ```
+## License
 
-- Transport scope
-  - This package covers only stdio transport. HTTP/SSE transports are intentionally not covered in this guide.
-
-Compliant with the latest Model Context Protocol (MCP) specification.
-
-
+MIT. Use of the data is covered by the [Developer API terms](https://byul.ai/developers/terms).
