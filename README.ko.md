@@ -8,7 +8,7 @@
 
 대부분의 도구는 `https://data.byul.ai/mcp`에 바로 연결할 수 있고, 그 방법이 더 낫습니다. [Claude Code, Codex, Cursor, VS Code 설정](https://docs.byul.ai/ko/mcp-server)을 보세요.
 
-설정 파일로 로컬 서버만 실행하는 앱이나 API 키 헤더를 넣을 곳이 없는 앱에서 이 패키지를 씁니다. Claude 데스크톱 앱이 그런 경우입니다.
+설정 파일로 로컬 서버만 실행하는 앱이나 API 키 헤더를 넣을 곳이 없는 앱에서 이 패키지를 씁니다. Claude 데스크톱 앱의 `claude_desktop_config.json`이 이런 방식입니다. Claude는 이 패키지 없이 [맞춤 커넥터](https://docs.byul.ai/ko/mcp-server)로도 연결할 수 있습니다.
 
 ## 설정
 

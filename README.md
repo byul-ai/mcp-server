@@ -8,7 +8,7 @@ Market news headlines with importance, sentiment and ticker symbols, plus public
 
 Most tools can connect to `https://data.byul.ai/mcp` directly, and that is the better choice. See the setup for [Claude Code, Codex, Cursor and VS Code](https://docs.byul.ai/mcp-server).
 
-Use this package when your app only starts local servers from a config file, or has no place to enter an API key header. Claude Desktop is one example.
+Use this package when your app only starts local servers from a config file, or has no place to enter an API key header. The `claude_desktop_config.json` file of Claude Desktop works this way. Claude can also connect without this package, through a [custom connector](https://docs.byul.ai/mcp-server).
 
 ## Setup
 
