@@ -1,6 +1,7 @@
 {
   "name": "@byul/mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.byul-ai/mcp-server",
   "description": "Market news and public financial data from byul.ai for MCP clients that run local (stdio) servers",
   "type": "module",
   "bin": {

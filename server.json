@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.byul-ai/mcp-server",
+  "title": "byul.ai",
+  "description": "Market news with importance, sentiment and tickers, plus public financial data",
+  "version": "1.0.0",
+  "websiteUrl": "https://docs.byul.ai/mcp-server",
+  "repository": { "url": "https://github.com/byul-ai/mcp-server", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://data.byul.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by an API key from https://byul.ai/developers/dashboard",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": { "api_key": { "description": "byul.ai API key", "isRequired": true, "isSecret": true } }
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@byul/mcp",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "BYUL_API_KEY", "description": "API key from https://byul.ai/developers/dashboard", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}

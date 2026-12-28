@@ -77,6 +77,8 @@ async function forward(message) {
       if (!isRequest) continue;
       // Errors raised before the request is read (for example an invalid key) come back with id null.
       if (reply.error && reply.id == null) reply.id = message.id;
+      // The server explains how to send the key as a header. Here it comes from the environment.
+      if (response.status === 401 && reply.error) reply.error.message += '. With @byul/mcp, set the key as BYUL_API_KEY in the "env" of this server and restart the app.';
       if (reply.id === message.id && reply.method === undefined) {
         answered = true;
         if (message.method === 'initialize') negotiatedVersion = reply.result?.protocolVersion;

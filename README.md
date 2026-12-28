@@ -45,19 +45,21 @@ The tools come from the server, so new ones appear without updating this package
 
 ## Upgrading from 0.1.x
 
-Versions 0.1.x call an API that no longer exists and do not work. Version 1.0.0 needs a new key from the [dashboard](https://byul.ai/developers/dashboard); old keys are not accepted. `news_fetch` is replaced by `get_latest_news` and `search_news`.
+Versions 0.1.x call an API that no longer exists and do not work.
 
-If your config pins a version, change it to `@byul/mcp@latest`.
+1. Create a new key in the [dashboard](https://byul.ai/developers/dashboard) and replace `BYUL_API_KEY`. Old keys are not accepted.
+2. Change `@byul/mcp` in your config to `@byul/mcp@latest`. Without `@latest`, npx can keep running the old version it saved.
+3. Restart the app. `news_fetch` is replaced by `get_latest_news` and `search_news`.
 
 ## Troubleshooting
 
 | Message | Fix |
 | --- | --- |
 | `BYUL_API_KEY is not set` | Add the key to `env` in the config, then restart the app |
-| The API key is missing or not valid | Copy the key again, or create a new one in the dashboard |
+| `The byul.ai API key is missing, invalid or revoked` | Copy the key again, or create a new one in the dashboard |
 | `Could not get a response from data.byul.ai` | Check the network or proxy, then try again |
 
-More in [Troubleshooting](https://docs.byul.ai/mcp-server/troubleshooting). Questions: owner@byul.ai
+More in [Troubleshooting](https://docs.byul.ai/mcp-server/troubleshooting). Questions: [byul.ai/contact](https://byul.ai/contact)
 
 ## License
 

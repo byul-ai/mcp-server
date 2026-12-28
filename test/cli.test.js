@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { after, before, test } from 'node:test';
+import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const CLI = fileURLToPath(new URL('../cli.js', import.meta.url));
@@ -32,9 +32,10 @@ before(async () => {
     return json(200, { jsonrpc: '2.0', id: body.id, result: { ok: true } });
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  // Node.js 18 runs a top-level after() only at exit, so the server must not keep the process alive.
+  server.unref();
   url = `http://127.0.0.1:${server.address().port}/mcp`;
 });
-after(() => server.close());
 
 function run(messages, env = {}) {
   return new Promise((resolve) => {
@@ -74,7 +75,7 @@ test('reads event streams, even when a character is split between chunks', async
 test('returns an invalid key error with the id of the request', async () => {
   const { replies } = await run([request(7, 'initialize', {})], { BYUL_API_KEY: 'bad' });
   assert.equal(replies[0].id, 7);
-  assert.match(replies[0].error.message, /not valid/);
+  assert.match(replies[0].error.message, /not valid.*BYUL_API_KEY/);
 });
 
 test('answers when the server is down, sends HTML or the input is not JSON', async () => {

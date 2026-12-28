@@ -45,19 +45,21 @@ Node.js 18.17 이상이 필요합니다.
 
 ## 0.1.x에서 올리기
 
-0.1.x는 없어진 API를 부르기 때문에 작동하지 않습니다. 1.0.0은 [대시보드](https://byul.ai/developers/dashboard)에서 새로 만든 키가 필요하고, 예전 키는 쓸 수 없습니다. `news_fetch`는 `get_latest_news`와 `search_news`로 바뀌었습니다.
+0.1.x는 없어진 API를 부르기 때문에 작동하지 않습니다.
 
-설정에 버전을 고정해 두었다면 `@byul/mcp@latest`로 바꾸세요.
+1. [대시보드](https://byul.ai/developers/dashboard)에서 키를 새로 만들어 `BYUL_API_KEY`를 바꿉니다. 예전 키는 쓸 수 없습니다.
+2. 설정의 `@byul/mcp`를 `@byul/mcp@latest`로 바꿉니다. `@latest`가 없으면 npx가 저장해 둔 옛 버전을 계속 실행할 수 있습니다.
+3. 앱을 다시 시작합니다. `news_fetch`는 `get_latest_news`와 `search_news`로 바뀌었습니다.
 
 ## 문제 해결
 
 | 메시지 | 해결 |
 | --- | --- |
 | `BYUL_API_KEY is not set` | 설정의 `env`에 키를 넣고 앱을 다시 시작합니다 |
-| API 키가 없거나 올바르지 않다는 오류 | 키를 다시 복사하거나 대시보드에서 새로 만듭니다 |
+| `The byul.ai API key is missing, invalid or revoked` | 키를 다시 복사하거나 대시보드에서 새로 만듭니다 |
 | `Could not get a response from data.byul.ai` | 네트워크나 프록시를 확인하고 다시 시도합니다 |
 
-자세한 내용은 [문제 해결](https://docs.byul.ai/ko/mcp-server/troubleshooting)에 있습니다. 문의: owner@byul.ai
+자세한 내용은 [문제 해결](https://docs.byul.ai/ko/mcp-server/troubleshooting)에 있습니다. 문의: [byul.ai/contact](https://byul.ai/contact)
 
 ## 라이선스
 
